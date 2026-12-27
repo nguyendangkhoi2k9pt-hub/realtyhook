@@ -4,12 +4,13 @@ exports.handler = async (event) => {
   }
 
   try {
-    const { price, bedsBaths, location, features, tone } = JSON.parse(event.body);
+    const { price, bedsBaths, location, features, tone } = JSON.parse(event.body || "{}");
     const apiKey = process.env.GEMINI_API_KEY;
 
     if (!apiKey) {
       return {
         statusCode: 500,
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ error: "Missing GEMINI_API_KEY in Netlify Environment Variables." }),
       };
     }
@@ -42,7 +43,15 @@ Do NOT include markdown backticks or any extra text outside the JSON array.`;
     );
 
     const data = await res.json();
-    const rawText = data.candidates[0].content.parts[0].text
+    if (!res.ok) {
+      return {
+        statusCode: res.status,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ error: data?.error?.message || "Gemini API request failed." }),
+      };
+    }
+
+    const rawText = (data?.candidates?.[0]?.content?.parts?.[0]?.text || "")
       .replace(/```json|```/g, "")
       .trim();
 
@@ -54,7 +63,9 @@ Do NOT include markdown backticks or any extra text outside the JSON array.`;
   } catch (err) {
     return {
       statusCode: 500,
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ error: err.message }),
     };
   }
 };
+// redeploy
