@@ -32,7 +32,7 @@ Return ONLY a valid JSON array of 5 objects. Each object must have these exact k
 Do NOT include markdown backticks or any extra text outside the JSON array.`;
 
     const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash:generateContent?key=${apiKey}`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -60,13 +60,4 @@ Do NOT include markdown backticks or any extra text outside the JSON array.`;
       headers: { "Content-Type": "application/json" },
       body: rawText,
     };
-  } catch (err) {
-    return {
-      statusCode: 500,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ error: err.message }),
-    };
-  }
-};
-// redeploy
-// trigger deploy
+  } catch (err)
