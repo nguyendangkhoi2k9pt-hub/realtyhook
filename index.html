@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RealtyHook AI — Viral TikTok & Reels Scripts for US Agents</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <!-- Supabase SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- PayPal LIVE SDK -->
+  <script src="https://www.paypal.com/sdk/js?client-id=BAAon3ugmCQiG_-l024Xef0dg9mZYwdazFVXv6jpWRFjCbj0S5d1wODpAGOSeGgNdH9E94cjL5vLm7fnUI&components=hosted-buttons&disable-funding=venmo&currency=USD"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #FAF9F6; color: #1E293B; }
+    .font-serif { font-family: 'Playfair Display', serif; }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2">
+        <span class="w-8 h-8 rounded-lg bg-[#0F2942] text-[#B48A4E] flex items-center justify-center font-serif font-bold text-lg">R</span>
+        <span class="font-serif font-bold text-xl text-[#0F2942]">RealtyHook AI</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="#generator" class="hover:text-[#0F2942]">Generator</a>
+        <a href="#pricing" class="hover:text-[#0F2942]">Pricing</a>
+      </nav>
+      <div id="authNav" class="flex items-center gap-3">
+        <button onclick="openAuthModal('signin')" class="text-sm font-medium text-slate-700 hover:text-[#0F2942]">Sign In</button>
+        <button onclick="openAuthModal('signup')" class="px-4 py-2 rounded-lg bg-[#0F2942] text-white text-sm font-medium hover:bg-[#163a5c] transition">Start Free</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative bg-[#0F2942] text-white overflow-hidden">
+    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1800&q=80')] bg-cover bg-center opacity-25"></div>
+    <div class="relative max-w-5xl mx-auto px-4 sm:px-6 py-20 text-center">
+      <span class="inline-block px-3 py-1 rounded-full bg-[#B48A4E]/20 border border-[#B48A4E]/50 text-[#e8c68f] text-xs font-semibold uppercase tracking-wider mb-5">
+        Built for US Real Estate Agents
+      </span>
+      <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-bold leading-tight mb-6">
+        Turn Any Listing Into 5 Viral TikTok Scripts in 10 Seconds
+      </h1>
+      <p class="text-lg sm:text-xl text-slate-200 max-w-2xl mx-auto mb-8">
+        Stop staring at your camera with boring "Hey guys, welcome to..." intros. Generate scroll-stopping hooks, 30-second walkthroughs, and lead-driving CTAs instantly.
+      </p>
+      <a href="#generator" class="inline-block px-8 py-4 rounded-lg bg-[#B48A4E] text-white font-semibold text-base hover:bg-[#9c763f] transition shadow-lg">
+        Generate My 5 Scripts Free &rarr;
+      </a>
+    </div>
+  </section>
+
+  <!-- Generator Section -->
+  <section id="generator" class="max-w-5xl mx-auto px-4 sm:px-6 py-16">
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-10">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#0F2942]">Listing Script Generator</h2>
+          <p class="text-slate-500 text-sm mt-1">Enter property details below to generate 5 tailored 30-second scripts.</p>
+        </div>
+        <button onclick="loadSampleListing()" class="px-4 py-2 rounded-lg border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50 transition">
+          Load Sample Listing
+        </button>
+      </div>
+
+      <form id="scriptForm" onsubmit="generateScripts(event)" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1.5">Listing Price</label>
+          <input id="price" type="text" required placeholder="e.g. $845,000" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#0F2942] focus:border-[#0F2942] outline-none" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1.5">Beds / Baths</label>
+          <input id="bedsBaths" type="text" required placeholder="e.g. 4 Bed / 3 Bath" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#0F2942] focus:border-[#0F2942] outline-none" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1.5">Location (City, State)</label>
+          <input id="location" type="text" required placeholder="e.g. Austin, TX" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#0F2942] focus:border-[#0F2942] outline-none" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1.5">Video Tone</label>
+          <select id="tone" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 bg-white focus:ring-2 focus:ring-[#0F2942] outline-none">
+            <option value="Luxury Editorial">Luxury Editorial</option>
+            <option value="High-Energy & Bold">High-Energy & Bold</option>
+            <option value="Neighborhood Expert">Neighborhood Expert</option>
+            <option value="Storytelling & Warm">Storytelling & Warm</option>
+          </select>
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-sm font-medium text-slate-700 mb-1.5">Special Features & Selling Points</label>
+          <textarea id="features" rows="3" required placeholder="e.g. Resort-style heated pool, chef's kitchen with quartz island, 5 mins to downtown, corner lot..." class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#0F2942] outline-none"></textarea>
+        </div>
+        <div class="md:col-span-2">
+          <button id="generateBtn" type="submit" class="w-full py-3.5 rounded-lg bg-[#0F2942] text-white font-semibold text-base hover:bg-[#163a5c] transition shadow">
+            Generate 5 Viral Scripts
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Results Area -->
+    <div id="resultsSection" class="hidden mt-12">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="font-serif text-2xl font-bold text-[#0F2942]">Your 5 Custom Scripts</h3>
+        <button onclick="toggleDemoPro()" class="text-xs px-3 py-1.5 rounded border border-slate-300 text-slate-500 hover:text-[#0F2942]">
+          Owner Demo: Toggle Pro View
+        </button>
+      </div>
+      <div id="scriptsGrid" class="space-y-6"></div>
+    </div>
+  </section>
+
+  <!-- Pricing & PayPal Checkout -->
+  <section id="pricing" class="bg-white border-t border-slate-200 py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#0F2942] mb-3">Unlock Unlimited Viral Scripts</h2>
+      <p class="text-slate-600 mb-10 max-w-xl mx-auto">One extra closed buyer or seller commission pays for decades of RealtyHook AI. Upgrade securely with PayPal below.</p>
+
+      <div class="max-w-md mx-auto bg-[#FAF9F6] rounded-2xl border-2 border-[#0F2942] p-8 shadow-sm text-left">
+        <div class="flex items-center justify-between mb-4">
+          <span class="font-serif text-2xl font-bold text-[#0F2942]">Pro Agent Access</span>
+          <span class="px-2.5 py-1 rounded bg-[#B48A4E] text-white text-xs font-semibold uppercase">Best Value</span>
+        </div>
+        <ul class="space-y-3 text-sm text-slate-700 mb-8">
+          <li>&#10003; Unlock all 5 scripts on every listing (no blur)</li>
+          <li>&#10003; Unlimited AI script generations every month</li>
+          <li>&#10003; One-click Copy for TikTok, Reels & YouTube Shorts</li>
+          <li>&#10003; All 4 high-converting US real estate tones</li>
+        </ul>
+
+        <!-- LIVE PayPal Hosted Button -->
+        <div id="paypal-container-PPVN3S2ZYUA3Q"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Auth Modal (Supabase Ready) -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-8 shadow-xl relative">
+      <button onclick="closeAuthModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-xl">&times;</button>
+      <h3 id="authTitle" class="font-serif text-2xl font-bold text-[#0F2942] mb-2">Sign In</h3>
+      <p class="text-sm text-slate-500 mb-6">Access your RealtyHook AI agent account.</p>
+
+      <div id="authMessage" class="hidden mb-4 p-3 rounded-lg text-sm"></div>
+
+      <form onsubmit="handleAuth(event)" class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Email</label>
+          <input id="authEmail" type="email" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#0F2942] outline-none" />
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1">Password</label>
+          <input id="authPassword" type="password" required minlength="6" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-[#0F2942] outline-none" />
+        </div>
+        <button id="authSubmitBtn" type="submit" class="w-full py-3 rounded-lg bg-[#0F2942] text-white font-semibold hover:bg-[#163a5c] transition">
+          Sign In
+        </button>
+      </form>
+
+      <p class="text-center text-sm text-slate-600 mt-5">
+        <span id="authSwitchText">Don't have an account?</span>
+        <button onclick="toggleAuthMode()" id="authSwitchBtn" class="text-[#0F2942] font-semibold underline ml-1">Create Account</button>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // 1. SUPABASE CONFIG (ĐÃ GẮN SẴN CỦA BẠN)
+    const SUPABASE_URL = "https://xwpkaeqesdbbddzowqxs.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_jSG3Bgkuuwmy2qn9lCdG6w__PL1g3Na";
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    let authMode = "signin";
+    let currentUser = null;
+    let isPro = localStorage.getItem("realtyhook_demo_pro") === "true";
+    let lastScripts = [];
+
+    // 2. Render PayPal Hosted Button
+    window.addEventListener("load", () => {
+      if (window.paypal && window.paypal.HostedButtons) {
+        window.paypal.HostedButtons({
+          hostedButtonId: "PPVN3S2ZYUA3Q",
+        }).render("#paypal-container-PPVN3S2ZYUA3Q");
+      }
+      checkSession();
+    });
+
+    // 3. Supabase Auth Functions
+    async function checkSession() {
+      const { data } = await sb.auth.getSession();
+      currentUser = data?.session?.user || null;
+      updateAuthUI();
+    }
+
+    function updateAuthUI() {
+      const nav = document.getElementById("authNav");
+      if (currentUser) {
+        nav.innerHTML = `
+          <span class="hidden sm:inline text-xs font-medium text-slate-600">${currentUser.email}</span>
+          <span class="px-2 py-0.5 rounded text-xs font-semibold ${isPro ? 'bg-[#B48A4E] text-white' : 'bg-slate-200 text-slate-700'}">${isPro ? 'PRO' : 'FREE'}</span>
+          <button onclick="signOut()" class="text-sm font-medium text-slate-700 hover:text-red-600">Sign Out</button>
+        `;
+      } else {
+        nav.innerHTML = `
+          <button onclick="openAuthModal('signin')" class="text-sm font-medium text-slate-700 hover:text-[#0F2942]">Sign In</button>
+          <button onclick="openAuthModal('signup')" class="px-4 py-2 rounded-lg bg-[#0F2942] text-white text-sm font-medium hover:bg-[#163a5c] transition">Start Free</button>
+        `;
+      }
+    }
+
+    function openAuthModal(mode) {
+      authMode = mode;
+      document.getElementById("authTitle").innerText = mode === "signin" ? "Sign In" : "Create Account";
+      document.getElementById("authSubmitBtn").innerText = mode === "signin" ? "Sign In" : "Create Free Account";
+      document.getElementById("authSwitchText").innerText = mode === "signin" ? "Don't have an account?" : "Already have an account?";
+      document.getElementById("authSwitchBtn").innerText = mode === "signin" ? "Create Account" : "Sign In";
+      document.getElementById("authMessage").classList.add("hidden");
+      document.getElementById("authModal").classList.remove("hidden");
+    }
+
+    function closeAuthModal() {
+      document.getElementById("authModal").classList.add("hidden");
+    }
+
+    function toggleAuthMode() {
+      openAuthModal(authMode === "signin" ? "signup" : "signin");
+    }
+
+    async function handleAuth(e) {
+      e.preventDefault();
+      const email = document.getElementById("authEmail").value.trim();
+      const password = document.getElementById("authPassword").value;
+      const msg = document.getElementById("authMessage");
+      msg.classList.add("hidden");
+
+      try {
+        let res;
+        if (authMode === "signup") {
+          res = await sb.auth.signUp({ email, password });
+        } else {
+          res = await sb.auth.signInWithPassword({ email, password });
+        }
+        if (res.error) throw res.error;
+
+        if (authMode === "signup" && !res.data.session) {
+          msg.className = "mb-4 p-3 rounded-lg text-sm bg-emerald-50 text-emerald-700 border border-emerald-200";
+          msg.innerText = "Account created! Please check your email to confirm, then sign in.";
+          msg.classList.remove("hidden");
+        } else {
+          currentUser = res.data.user;
+          updateAuthUI();
+          closeAuthModal();
+        }
+      } catch (err) {
+        msg.className = "mb-4 p-3 rounded-lg text-sm bg-red-50 text-red-700 border border-red-200";
+        msg.innerText = err.message;
+        msg.classList.remove("hidden");
+      }
+    }
+
+    async function signOut() {
+      await sb.auth.signOut();
+      currentUser = null;
+      updateAuthUI();
+    }
+
+    // 4. Sample Data & Script Generation (Gọi AI thật qua Netlify Function)
+    function loadSampleListing() {
+      document.getElementById("price").value = "$845,000";
+      document.getElementById("bedsBaths").value = "4 Bed / 3 Bath";
+      document.getElementById("location").value = "Austin, TX";
+      document.getElementById("features").value = "Resort-style heated pool, chef's kitchen with waterfall quartz island, soaring 14ft ceilings, 5 minutes to downtown.";
+    }
+
+    async function generateScripts(e) {
+      e.preventDefault();
+      const btn = document.getElementById("generateBtn");
+      btn.disabled = true;
+      btn.innerText = "Generating 5 Viral Scripts with AI...";
+
+      const payload = {
+        price: document.getElementById("price").value.trim(),
+        bedsBaths: document.getElementById("bedsBaths").value.trim(),
+        location: document.getElementById("location").value.trim(),
+        features: document.getElementById("features").value.trim(),
+        tone: document.getElementById("tone").value,
+      };
+
+      try {
+        const res = await fetch("/.netlify/functions/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Failed to generate scripts");
+        lastScripts = data;
+        renderScripts(lastScripts);
+      } catch (err) {
+        alert("Lỗi gọi AI: " + err.message + "\nHãy kiểm tra đã thêm GEMINI_API_KEY trên Netlify chưa.");
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "Generate 5 Viral Scripts";
+      }
+    }
+
+    function renderScripts(scripts) {
+      const container = document.getElementById("scriptsGrid");
+      document.getElementById("resultsSection").classList.remove("hidden");
+      container.innerHTML = "";
+
+      scripts.forEach((s, idx) => {
+        const locked = !isPro && idx >= 2;
+        const fullText = `HOOK (0-3s): ${s.hook}\n\nBODY (3-25s): ${s.body}\n\nCTA (25-30s): ${s.cta}`;
+        const card = document.createElement("div");
+        card.className = "relative bg-white rounded-xl border border-slate-200 p-6 shadow-sm overflow-hidden";
+
+        card.innerHTML = `
+          <div class="${locked ? 'blur-sm select-none pointer-events-none' : ''}">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#B48A4E]">Script #${idx + 1} — ${s.title || 'Viral Angle'}</span>
+              <button onclick='copyScript(${JSON.stringify(fullText)}, this)' class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-medium text-slate-700 hover:bg-slate-50">
+                Copy Script
+              </button>
+            </div>
+            <div class="space-y-3 text-sm leading-relaxed">
+              <p><strong class="text-[#0F2942]">Hook (0–3s):</strong> ${s.hook}</p>
+              <p><strong class="text-[#0F2942]">Body (3–25s):</strong> ${s.body}</p>
+              <p><strong class="text-[#0F2942]">CTA (25–30s):</strong> ${s.cta}</p>
+            </div>
+          </div>
+          ${locked ? `
+            <div class="absolute inset-0 bg-white/60 backdrop-blur-[2px] flex flex-col items-center justify-center p-4 text-center">
+              <p class="font-serif font-bold text-[#0F2942] text-lg mb-2">Unlock Script #${idx + 1} &amp; Unlimited Access</p>
+              <a href="#pricing" class="px-5 py-2.5 rounded-lg bg-[#0F2942] text-white text-sm font-semibold hover:bg-[#163a5c] transition">Upgrade with PayPal &rarr;</a>
+            </div>
+          ` : ''}
+        `;
+        container.appendChild(card);
+      });
+
+      document.getElementById("resultsSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function copyScript(text, btn) {
+      navigator.clipboard.writeText(text);
+      const old = btn.innerText;
+      btn.innerText = "Copied!";
+      setTimeout(() => (btn.innerText = old), 1500);
+    }
+
+    function toggleDemoPro() {
+      isPro = !isPro;
+      localStorage.setItem("realtyhook_demo_pro", String(isPro));
+      updateAuthUI();
+      if (lastScripts.length) renderScripts(lastScripts);
+    }
+  </script>
+</body>
+</html>
