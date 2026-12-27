@@ -10,7 +10,7 @@ exports.handler = async (event) => {
 
   try {
     const { price, bedsBaths, location, features, tone } = JSON.parse(event.body || "{}");
-    const apiKey = (process.env.GEMINI_API_KEY || "").trim();
+    const apiKey = (process.env.GEMINI_API_KEY || process.env.GEMINT_APT_KEY || "").trim();
 
     if (!apiKey) {
       return {
@@ -30,10 +30,24 @@ Create 5 viral 30-second TikTok/Reels listing scripts for this property:
 
 Return ONLY a valid JSON array of 5 objects with keys: "title", "hook", "body", "cta". No markdown.`;
 
-    const models = ["gemini-3-flash", "gemini-2.5-flash", "gemini-2.0-flash-lite"];
+    const candidateModels = ["gemini-3.5-flash-lite", "gemini-3.5-flash", "gemini-3-flash-lite"];
+
+    const listRes = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`
+    );
+    const listData = await listRes.json().catch(() => ({}));
+    const availableModels = (listData?.models || [])
+      .filter((m) => (m.supportedGenerationMethods || []).includes("generateContent"))
+      .map((m) => m.name.replace(/^models\//, ""));
+
+    const modelsToTry = [
+      ...candidateModels,
+      ...availableModels.filter((m) => !candidateModels.includes(m)),
+    ];
+
     const errors = [];
 
-    for (const model of models) {
+    for (const model of modelsToTry) {
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
       const res = await fetch(url, {
         method: "POST",
@@ -64,7 +78,7 @@ Return ONLY a valid JSON array of 5 objects with keys: "title", "hook", "body", 
       headers,
       body: JSON.stringify({
         error: errors.join(" | "),
-        keyPrefix: apiKey.slice(0, 6),
+        availableModels,
       }),
     };
   } catch (err) {
